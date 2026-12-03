@@ -8,7 +8,7 @@
 
 | Component | Module | Status | Key Artifact |
 |-----------|--------|--------|-------------|
-| **The Bet** | M1 | [ ] | `01-the-bet/` |
+| **The Bet** | M1 | [x] | `01-the-bet/` |
 | **The Moat** | M2 | [ ] | `02-the-moat/` |
 | **The Margin** | M3 | [ ] | `03-the-margin/` |
 | **The Contract** | M4 | [ ] | `04-the-contract/` |
@@ -21,13 +21,13 @@
 
 **What we're building, for whom, why now.**
 
-- **Product:**
-- **AI Value Archetype:**
-- **Vulnerability Scores:** Moat __/5 · Data __/5 · Platform __/5
-- **Top Risk:**
-- **Confidence:** H / M / L
-- **Prototype:** [link]
-- **Kill Criteria:**
+- **Product:** Pariter, a bilingual (English/Spanish) hiring platform and ATS for US small businesses hiring Spanish-speaking and bilingual talent. Evidence-cited rubric scoring, no auto-rejection, compliance in the box. US first; Latin America later.
+- **AI Value Archetype:** Copilot (with an Oracle layer for data-integrity and adverse-impact signals)
+- **Vulnerability Scores:** Moat 2/5 · Data 2/5 · Platform 2/5 (6/15, Critical)
+- **Top Risk:** Free or cheap AI screening bundled into Indeed or SMB scheduling and payroll apps (Homebase) may be "good enough" for price-sensitive small businesses.
+- **Confidence:** L for a broad "fair ATS" bet; M if narrowed to US SMBs filling bilingual, resume-based roles with a compliance-in-the-box offer
+- **Prototype:** [Pariter Knockout Review](https://claude.ai/artifact/4in9GaWifkRMzgaBqPhNky)
+- **Kill Criteria:** Evidence citations under 95% correct (or Spanish negations misread over 2%) on 200 bilingual resumes; over 30% of rubric outcomes overridden by pilot customers; no scored shortlist within 30 minutes of sign-up; unexplained adverse impact below the four-fifths ratio; fewer than 3 of 10 design partners paying within 90 days.
 
 → Details: [`01-the-bet/`](01-the-bet/)
 
