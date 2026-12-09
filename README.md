@@ -9,7 +9,7 @@
 | Component | Module | Status | Key Artifact |
 |-----------|--------|--------|-------------|
 | **The Bet** | M1 | [x] | `01-the-bet/` |
-| **The Moat** | M2 | [ ] | `02-the-moat/` |
+| **The Moat** | M2 | [x] | `02-the-moat/` |
 | **The Margin** | M3 | [ ] | `03-the-margin/` |
 | **The Contract** | M4 | [ ] | `04-the-contract/` |
 | **The Guardrails** | M5 | [ ] | `05-the-guardrails/` |
@@ -37,11 +37,11 @@
 
 **Why this won't get copied in 6 months.**
 
-- **Data Flywheel Score:** __/20
-- **Weakest Loop:**
-- **Competitive Position:** [describe axes + placement]
-- **Encroachment Defense:**
-- **Vendor Portability:** Ready / Partial / Locked
+- **Data Flywheel Score:** 7/20 today (Correction 2 · Preference 2 · Domain Context 2 · Network 1), about 14/20 at target
+- **Weakest Loop:** Network (1/5). Fix: opt-in pooling with the first 10 pilot companies (pooled bias audit, pay and channel benchmarks), plus no-ghosting candidate feedback from day one to grow a consented, local qualified-candidate pool.
+- **Competitive Position:** Axes: *reach into small businesses* (low to high) × *decision transparency and compliance* (black-box to cited evidence, human review and audit trail). LinkedIn and Indeed: high reach, low transparency for small employers. Homebase: high small-business reach through scheduling and payroll, low transparency. Workstream: deep in hourly hiring, medium transparency. Greenhouse and Ashby: high transparency, built for mid-size and larger recruiting teams. Pariter: highest transparency and compliance for small businesses, lowest reach today, so the strategy is to integrate with the reach players (pull applicants from Indeed and LinkedIn, send hires to Homebase) rather than fight them.
+- **Encroachment Defense:** Against the most dangerous attack (LinkedIn copying rubric screening and question banks and pitching its one-billion-member pool): Pariter's buyer has no recruiter or Recruiter seat; Pariter owns the employer's decision and compliance record (cited evidence, reasons for every knockout decision, state AI-use notices, bias audit, four years of records), which a rubric import can't move; its candidate pool is local, active and consented; it retrains immediately on verified resume-reading errors with 30-day check-ins instead of waiting 90 days; and it wins on price and effort (free tier, scored shortlist within 30 minutes).
+- **Vendor Portability:** Partial. The rubric logic, evidence citations, golden dataset, audit history and Pariter's own extraction models are vendor-independent; the large language model sits behind one interface and can be swapped only after passing the same golden-dataset and bias release gates.
 
 → Details: [`02-the-moat/`](02-the-moat/)
 
