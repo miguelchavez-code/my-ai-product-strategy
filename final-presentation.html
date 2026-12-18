@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pariter board pitch</title>
+<meta name="claude:search" content="A ten-plus slide board pitch for Pariter, an explainable, compliant AI hiring platform for US small businesses. Dark navy slides with teal accents cover why now, the product, defensibility, unit economics, reliability, guardrails, risks, a three-horizon roadmap and the funding ask. Vertical scroll deck with keyboard navigation.">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body {
+  font-family: 'Saans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #07162C;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  padding: 72px 60px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  background: radial-gradient(ellipse at 30% 40%, rgba(57,210,192,0.18) 0%, #07162C 60%);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+section.visible { opacity: 1; transform: translateY(0); }
+section.centered { align-items: center; text-align: center; }
+section.centered .inner { text-align: center; }
+
+.inner { max-width: 960px; width: 100%; margin: 0 auto; }
+
+h1, h2 { font-family: 'Saans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+h1 { font-size: 64px; font-weight: 900; color: #fff; line-height: 1.08; margin-bottom: 16px; }
+h2 { font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 20px; line-height: 1.15; }
+.section-label {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 3px;
+  color: #39d2c0; margin-bottom: 12px; font-weight: 700;
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.lead {
+  font-size: 25px; font-weight: 600;
+  color: #fff; line-height: 1.38;
+  margin: 0 0 20px; max-width: 880px;
+  letter-spacing: -0.01em;
+}
+.lead em { color: #5fe6d4; font-style: normal; font-weight: 700; }
+
+.body { font-size: 18px; line-height: 1.65; color: #dbeafe; max-width: 840px; }
+.body strong { color: #fff; font-weight: 700; }
+.body em { color: #5fe6d4; font-style: normal; font-weight: 600; }
+
+/* Hero */
+.hero { justify-content: center; align-items: center; text-align: center; }
+.hero-inner { max-width: 880px; }
+.hero-eyebrow {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: #39d2c0;
+  padding: 6px 16px;
+  border: 1px solid rgba(57,210,192,0.35);
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+.hero h1 { font-size: 76px; margin-bottom: 12px; letter-spacing: -0.02em; }
+.hero-sub {
+  font-size: 14px; text-transform: uppercase; letter-spacing: 2.5px;
+  color: #5fe6d4; margin-bottom: 24px; font-weight: 600;
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.hero-thesis {
+  font-size: 24px; font-weight: 500;
+  color: #fff; line-height: 1.48;
+  max-width: 780px; margin: 0 auto;
+}
+.hero-thesis em { color: #5fe6d4; font-style: normal; font-weight: 600; }
+
+.cover-strip {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 32px;
+}
+.cover-pill {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12px; color: #ffffff;
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.cover-pill .cp-label {
+  color: #39d2c0; text-transform: uppercase;
+  font-weight: 700; margin-right: 8px; letter-spacing: 1px;
+}
+
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; color: rgba(255,255,255,0.75);
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  animation: pulse 2s ease infinite;
+}
+.scroll-hint span { display: block; font-size: 18px; margin-top: 2px; text-align: center; }
+@keyframes pulse { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+/* Generic 2-col and 3-col cards */
+.two-col {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 18px; margin-top: 18px;
+}
+.three-col {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 18px; margin-top: 16px;
+}
+.info-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-top: 3px solid #39d2c0;
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.info-card.amber { border-top-color: #f0c040; }
+.info-card.blue { border-top-color: #60a5fa; }
+.info-card.red { border-top-color: #f87171; }
+.card-label {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #39d2c0; margin-bottom: 10px;
+}
+.info-card.amber .card-label { color: #f0c040; }
+.info-card.blue .card-label { color: #60a5fa; }
+.info-card.red .card-label { color: #f87171; }
+.card-title { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+  font-size: 15px; line-height: 1.5; color: #dbeafe;
+  padding: 6px 0 6px 14px; position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.card-list li:last-child { border-bottom: none; }
+.card-list li::before {
+  content: '·'; position: absolute; left: 2px; top: 4px;
+  color: #5fe6d4; font-weight: 900; font-size: 16px;
+}
+.card-list li strong { color: #fff; }
+
+/* Risk grid */
+.risk-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 18px; margin-top: 12px;
+}
+.risk-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid #f87171;
+  border-radius: 10px;
+  padding: 22px;
+}
+.risk-card:nth-child(2) { border-left-color: #f0c040; }
+.risk-card:nth-child(3) { border-left-color: #60a5fa; }
+.risk-label {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #f87171; margin-bottom: 12px;
+}
+.risk-card:nth-child(2) .risk-label { color: #f0c040; }
+.risk-card:nth-child(3) .risk-label { color: #60a5fa; }
+.risk-body { font-size: 15px; line-height: 1.6; color: #dbeafe; }
+.risk-body strong { color: #fff; }
+
+/* Stat strip */
+.stat-strip {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-top: 22px;
+}
+.stat-tile {
+  flex: 1 1 170px;
+  background: rgba(57,210,192,0.06);
+  border: 1px solid rgba(57,210,192,0.22);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.stat-label {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #5fe6d4; margin-bottom: 6px;
+}
+.stat-value {
+  font-size: 28px; font-weight: 800;
+  color: #fff; line-height: 1.15;
+}
+.stat-detail {
+  font-size: 12px; color: #cbd5e1;
+  margin-top: 5px; line-height: 1.4;
+}
+
+/* Inline tag */
+.inline-tag {
+  display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.25);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 20px;
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px; color: #fff;
+}
+.inline-tag .it-label {
+  color: #f87171; text-transform: uppercase; font-weight: 700;
+  font-size: 11px; letter-spacing: 1.5px;
+}
+
+/* Data table inside slides */
+.deck-table {
+  width: 100%; border-collapse: collapse; margin-top: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+}
+.deck-table th, .deck-table td {
+  text-align: left; padding: 12px 14px;
+  font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.deck-table th {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+  color: #5fe6d4; background: rgba(57,210,192,0.08);
+}
+.deck-table td { color: #dbeafe; }
+.deck-table td strong { color: #fff; }
+.deck-table tr:last-child td { border-bottom: none; }
+
+/* Roadmap grid */
+.roadmap-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 12px;
+}
+.horizon-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 3px solid #39d2c0;
+  border-radius: 10px;
+  padding: 22px;
+}
+.horizon-card:nth-child(2) { border-top-color: #f0c040; }
+.horizon-card:nth-child(3) { border-top-color: #60a5fa; }
+.horizon-label {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #39d2c0; margin-bottom: 4px;
+}
+.horizon-card:nth-child(2) .horizon-label { color: #f0c040; }
+.horizon-card:nth-child(3) .horizon-label { color: #60a5fa; }
+.horizon-title {
+  font-size: 16px; font-weight: 700;
+  color: #fff; margin-bottom: 14px;
+}
+.horizon-list { list-style: none; padding: 0; margin: 0; }
+.horizon-list li {
+  font-size: 14px; color: #dbeafe; line-height: 1.5;
+  padding: 9px 0 9px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+}
+.horizon-list li:before {
+  content: '·'; position: absolute; left: 2px; top: 7px;
+  color: #39d2c0; font-weight: 900; font-size: 16px;
+}
+.horizon-card:nth-child(2) .horizon-list li:before { color: #f0c040; }
+.horizon-card:nth-child(3) .horizon-list li:before { color: #60a5fa; }
+.horizon-list li:last-child { border-bottom: none; }
+.horizon-list li strong { color: #fff; }
+.gate-note {
+  display: block; margin-top: 4px;
+  font-size: 12px; color: #94a3b8;
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Ask slide */
+.ask-stats {
+  display: flex; gap: 18px; flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px auto 22px; max-width: 920px;
+}
+.ask-tile {
+  flex: 1 1 220px;
+  background: linear-gradient(135deg, rgba(57,210,192,0.12) 0%, rgba(18,65,176,0.10) 100%);
+  border: 1px solid rgba(57,210,192,0.32);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.ask-tile-label {
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: #5fe6d4; margin-bottom: 10px;
+}
+.ask-tile-value {
+  font-size: 36px; font-weight: 800;
+  color: #fff; line-height: 1.1;
+}
+.ask-tile-sub {
+  font-size: 13px; color: #cbd5e1; margin-top: 8px; line-height: 1.4;
+}
+.ask-supporting {
+  font-size: 15.5px; color: #dbeafe; line-height: 1.65;
+  max-width: 820px; margin: 18px auto 0; text-align: left;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid #5fe6d4;
+  border-radius: 0 8px 8px 0;
+}
+.ask-supporting strong { color: #fff; }
+
+/* Budget strip on Ask */
+.budget-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; max-width: 920px; margin: 0 auto;
+}
+.budget-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 10px; padding: 14px 12px; text-align: center;
+}
+.budget-item .b-val { font-size: 20px; font-weight: 800; color: #5fe6d4; }
+.budget-item .b-lbl { font-size: 12px; color: #dbeafe; margin-top: 4px; }
+
+/* Q&A */
+.qa-inner h1 { font-size: 92px; color: #39d2c0; }
+.qa-inner .subtitle { font-size: 22px; color: #dbeafe; margin-top: 8px; }
+.qa-takeaway {
+  font-size: 17px; color: #cbd5e1; max-width: 720px;
+  margin: 24px auto 0; line-height: 1.6;
+}
+.qa-takeaway strong { color: #5fe6d4; }
+
+/* Nav dots + progress bar */
+.nav-dots {
+  position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px; z-index: 100;
+}
+.nav-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255,255,255,0.25); border: none; cursor: pointer;
+  transition: all 0.25s; position: relative;
+}
+.nav-dot.active { background: #39d2c0; box-shadow: 0 0 8px rgba(57,210,192,0.55); transform: scale(1.35); }
+.nav-dot:hover { background: rgba(57,210,192,0.75); }
+.nav-dot .tooltip {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  background: #0c2244; color: #ffffff; padding: 4px 10px; border-radius: 6px;
+  font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s; border: 1px solid rgba(57,210,192,0.25);
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.nav-dot:hover .tooltip { opacity: 1; }
+
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 100;
+  background: linear-gradient(90deg, #1241B0, #39d2c0);
+  transition: width 0.3s ease;
+}
+
+.help-hint {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; color: rgba(255,255,255,0.6);
+  font-family: 'Antarctican Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  section { padding: 56px 24px 48px; }
+  .hero h1 { font-size: 50px; }
+  .hero-thesis { font-size: 19px; }
+  h2 { font-size: 30px; }
+  .lead { font-size: 20px; }
+  .two-col, .three-col, .risk-grid, .roadmap-grid { grid-template-columns: 1fr; }
+  .budget-strip { grid-template-columns: repeat(2, 1fr); }
+  .ask-stats { flex-direction: column; }
+  .nav-dots { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width:10%;"></div>
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- 1. Cover -->
+<section class="hero" data-title="Cover">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Pitching to: the board · December 2026</div>
+    <h1>Pariter</h1>
+    <div class="hero-sub">Explainable, Compliant AI Hiring for US Small Businesses</div>
+    <p class="hero-thesis">The hiring assistant that <em>cites the evidence</em> for every score, <em>never auto-rejects</em>, ships compliance in the box, and gets sharper every time an owner corrects it.</p>
+    <div class="cover-strip">
+      <div class="cover-pill"><span class="cp-label">Stage</span>Pre-launch</div>
+      <div class="cover-pill"><span class="cp-label">Target</span>95% criteria accuracy</div>
+      <div class="cover-pill"><span class="cp-label">Margin</span>~80% gross margin</div>
+      <div class="cover-pill"><span class="cp-label">Ask</span>$750K / 12 months</div>
+    </div>
+    <div class="scroll-hint">Scroll or press ↓ <span>&#8595;</span></div>
+  </div>
+</section>
+
+<!-- 2. Why Now -->
+<section data-title="Why Now">
+  <div class="inner">
+    <div class="section-label">The Opportunity · 1 of 3</div>
+    <h2>Why now: regulation meets economics</h2>
+    <div class="lead">Small businesses are about to be accountable for the AI they hire with, and <em>proof now fits a small business budget</em>.</div>
+    <div class="three-col">
+      <div class="info-card">
+        <div class="card-label">Market Shift</div>
+        <div class="card-title">AI screening is now standard</div>
+        <ul class="card-list">
+          <li>Indeed Smart Screening, Homebase, and LinkedIn Hiring Assistant already score applicants inside daily tools.</li>
+          <li>Some already score against criteria with summaries and human review. The gap: exact sentence-level evidence, validated English and Spanish accuracy, candidate corrections and an employer decision record.</li>
+        </ul>
+      </div>
+      <div class="info-card amber">
+        <div class="card-label">Regulatory Wave</div>
+        <div class="card-title">Rules reach small employers</div>
+        <ul class="card-list">
+          <li><strong>NYC Local Law 144:</strong> notice and bias audit</li>
+          <li><strong>Illinois HB 3773:</strong> in force Jan 2026</li>
+          <li><strong>CA FEHA:</strong> 4-year automated decision records</li>
+          <li><strong>Colorado SB26-189:</strong> starting Jan 2027</li>
+          <li style="color:#94a3b8">Applicability varies by use; counsel confirms before live pilots. We support compliance, we don't guarantee it.</li>
+        </ul>
+      </div>
+      <div class="info-card blue">
+        <div class="card-label">Cost Curve</div>
+        <div class="card-title">Unit economics now work</div>
+        <ul class="card-list">
+          <li><strong>~$0.011</strong> per AI request via three-tier model routing.</li>
+          <li><strong>$89/mo</strong> Starter plan holds ~80% gross margin (~77% if AI prices rise 50%).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The Product -->
+<section data-title="The Product">
+  <div class="inner">
+    <div class="section-label">The Product</div>
+    <h2>Small businesses will pay for hiring they can defend</h2>
+    <div class="lead">AI reads resumes and flags hidden risks like form mismatches or bias patterns; <em>a person owns every rejection</em>.</div>
+    <div class="body" style="font-size:15px;margin-top:-8px">AI archetype: <strong>Copilot</strong> (AI recommends, a person decides) with an <strong>Oracle</strong> layer (flags risks nobody asked about). <a href="https://claude.ai/artifact/4in9GaWifkRMzgaBqPhNky" style="color:#5fe6d4">See the working prototype</a></div>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="card-label">Buyer · first ICP: 30–150 staff, recurring hiring, English/Spanish applicants</div>
+        <div class="card-title">Speed and defensibility</div>
+        <ul class="card-list">
+          <li>Fast shortlist without a recruiter</li>
+          <li>Every score cites its exact resume sentence</li>
+          <li>Every knockout goes to human review with a reason</li>
+          <li>Audit-ready records kept; improves with each correction</li>
+        </ul>
+      </div>
+      <div class="info-card blue">
+        <div class="card-label">Users · Candidates</div>
+        <div class="card-title">Fairness and an answer</div>
+        <ul class="card-list">
+          <li>Judged on the same weighted rubric as everyone</li>
+          <li>Pre-apply fit check before spending time applying</li>
+          <li>Clear answer and reason instead of silence</li>
+          <li>Direct path to dispute or request human review</li>
+        </ul>
+      </div>
+    </div>
+    <div class="inline-tag"><span class="it-label">Go/No-Go Thresholds</span> Citation accuracy &lt;95% · Override rate &gt;30% · No shortlist in 30 min · Four-fifths fairness &lt;80% · &lt;3 of 10 paying at day 90</div>
+  </div>
+</section>
+
+<!-- 4. Defensibility -->
+<section data-title="Defensibility">
+  <div class="inner">
+    <div class="section-label">The Opportunity · 2 of 3</div>
+    <h2>Our advantage is the decision record, not the model</h2>
+    <div class="lead">Every customer makes Pariter sharper through <em>verified resume-reading corrections</em>, never by training on hire or reject decisions.</div>
+    <div class="body" style="font-size:15px;margin-top:-8px"><strong>Data flywheel: 7/20 today → ~14/20 target.</strong> Correction 2 → 4 · Preference 2 → 3–4 · Domain context 2 → 3–4 · Network 1 → 3. Starting point: Vulnerability Scorecard 6/15 (Moat 2 · Data 2 · Platform 2). Vendor portability: Partial.</div>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="card-label">What Builds Over Time</div>
+        <ul class="card-list">
+          <li><strong>Owner corrections:</strong> core engine, verified reading errors only</li>
+          <li><strong>Role preferences:</strong> learns how teams structure fair rubrics</li>
+          <li><strong>Domain context:</strong> job families, skills and credentials, in English and Spanish</li>
+          <li><strong>Cross-customer benchmarks:</strong> opt-in pooled bias audits (planned)</li>
+        </ul>
+      </div>
+      <div class="info-card amber">
+        <div class="card-label">Portability &amp; Distribution</div>
+        <ul class="card-list">
+          <li><strong>Switch time:</strong> 3 to 4 weeks today → <strong>&lt;48 hours</strong> target this quarter</li>
+          <li>Rubric logic, citations, audit history, and test set are vendor-independent</li>
+          <li>Integrate with Indeed and LinkedIn for applicants and Homebase for hires; win on proof and compliance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="body" style="font-size:15px;margin-top:14px">We compete on <strong>demonstrated</strong> productivity, exact evidence traceability, validated cross-language accuracy, candidate corrections and a reliable decision record. Superiority claims wait for side-by-side testing against incumbents.</div>
+    <div class="inline-tag"><span class="it-label">Top competitors</span> LinkedIn / Microsoft (~40% value at risk, 6 to 12 mo) · Homebase (~35%, now to 6 mo) · Workstream (~30%, 12 to 18 mo)</div>
+  </div>
+</section>
+
+<!-- 5. Economics -->
+<section data-title="Economics">
+  <div class="inner">
+    <div class="section-label">The Opportunity · 3 of 3</div>
+    <h2>About 80% gross margin at $89/month</h2>
+    <div class="lead">Starter projects <em>$71.40 gross profit per customer/month</em> (~$17.60 cost to serve). Still 68% margin if AI costs triple.</div>
+    <div class="stat-strip">
+      <div class="stat-tile">
+        <div class="stat-label">Gross Margin</div>
+        <div class="stat-value">~80%</div>
+        <div class="stat-detail">vs 87% traditional ATS (only 7 pts for AI)</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">AI Cost / Unit</div>
+        <div class="stat-value">$5.63</div>
+        <div class="stat-detail">~$0.011/req · revenue ÷ inference ≈ 16x</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Stress Floor</div>
+        <div class="stat-value">68%</div>
+        <div class="stat-detail">at 3x inference cost (2x users: 74%)</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Break-even</div>
+        <div class="stat-value">~880</div>
+        <div class="stat-detail">Starter-equiv. customers (~$0.94M ARR), if $750K is fixed operating cost</div>
+      </div>
+    </div>
+    <div class="body" style="margin-top:20px; font-size:16px;">
+      <strong>Model routing:</strong> 65% Claude Haiku 5.5 (extraction, fit check) · 30% Sonnet 5.5 (rubric scoring, feedback) · 5% Opus 5.5 (hard cases).<br>
+      <strong>Hybrid pricing per active job:</strong> Free (1 job, ~50 applicants) · Starter ~$89/mo (3 jobs, ~300) · Growth ~$199/mo (10 jobs, ~1,000, integrations) · Compliance audit pack sold as paid add-on.<br><strong>Honest read:</strong> 100 customers at year end is about 11% of break-even, so this round funds validation, not profitability. Watch the Growth tier: at 5+ AI requests per applicant its margin drops toward 60%, so we measure cost per applicant from day one. Essential safeguards stay in every tier.
+    </div>
+    <div class="info-card amber" style="margin-top:18px">
+      <div class="card-label">After the 90-day validation · options to earn more per customer</div>
+      <div class="three-col" style="margin-top:6px;grid-template-columns:repeat(4,1fr)">
+        <div><div class="stat-value" style="font-size:22px">~640</div><div class="stat-detail"><strong style="color:#fff">30% on Growth</strong> ($199): avg gross profit ~$98/mo</div></div>
+        <div><div class="stat-value" style="font-size:22px">~684</div><div class="stat-detail"><strong style="color:#fff">Starter at $109</strong>, if pilots show willingness to pay</div></div>
+        <div><div class="stat-value" style="font-size:22px">+$7/mo</div><div class="stat-detail"><strong style="color:#fff">Audit pack add-on</strong>: e.g. $29/mo at 25% attach</div></div>
+        <div><div class="stat-value" style="font-size:22px">~430</div><div class="stat-detail"><strong style="color:#fff">Lean $500K base + Growth mix</strong>: half today's break-even</div></div>
+      </div>
+      <div class="stat-detail" style="margin-top:8px">Break-even customers vs ~880 today. Illustrative; chosen with pilot pricing and cost data, not before.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Reliability & Trust -->
+<section data-title="Reliability">
+  <div class="inner">
+    <div class="section-label">Reliability &amp; Trust</div>
+    <h2>Trust is enforced by tests, not promised</h2>
+    <div class="lead">Every release runs through a <em>36-case validation set</em> (10 release-blocking, 9 adversarial), expanding toward 200+ English and Spanish resumes.</div>
+    <table class="deck-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Target</th>
+          <th>If Tripped</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Criteria Accuracy</strong></td>
+          <td>95% read correctly</td>
+          <td>&lt;92% routes to human review queue</td>
+        </tr>
+        <tr>
+          <td><strong>Fabricated Evidence</strong></td>
+          <td>&lt;0.5% (code-verified quotes)</td>
+          <td>&gt;1% triggers automatic rollback</td>
+        </tr>
+        <tr>
+          <td><strong>Latency (p95)</strong></td>
+          <td>&lt;3s fit check · &lt;60s scoring</td>
+          <td>Page on-call engineer</td>
+        </tr>
+        <tr>
+          <td><strong>Accuracy Drift</strong></td>
+          <td>&lt;0.5% per 4 weeks + monthly bias check</td>
+          <td>Full validation audit</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="three-col" style="margin-top:16px;">
+      <div class="info-card">
+        <div class="card-label">Confident · &gt;90%</div>
+        <div class="risk-body">Shown directly with the exact cited sentence from the resume.</div>
+      </div>
+      <div class="info-card amber">
+        <div class="card-label">Needs Check · 50% to 90%</div>
+        <div class="risk-body">Flagged clearly for the owner to confirm before advancing.</div>
+      </div>
+      <div class="info-card red">
+        <div class="card-label">Insufficient · &lt;50%</div>
+        <div class="risk-body">Left unscored and routed to mandatory human review.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6b. Guardrails -->
+<section data-title="Guardrails">
+  <div class="inner">
+    <div class="section-label">Guardrails</div>
+    <h2>One learning loop is broken today, and fixing it ships first</h2>
+    <div class="lead">Freeze test: <em>"Maybe."</em> Three months frozen and a competitor could catch up, so the correction loop is the first thing we fix.</div>
+    <table class="deck-table">
+      <thead><tr><th>Compounding loop</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Recursive learning</strong> · verified corrections → golden set → weekly retraining</td><td style="color:#f87171"><strong style="color:#f87171">Broken</strong> (captured, not fed back)</td></tr>
+        <tr><td><strong>Cross-domain transfer</strong> · job families and languages</td><td style="color:#f0c040"><strong style="color:#f0c040">Missing</strong></td></tr>
+        <tr><td><strong>Network intelligence</strong> · opt-in pooled bias audit and benchmarks</td><td style="color:#f0c040"><strong style="color:#f0c040">Missing</strong></td></tr>
+        <tr><td><strong>Compliance knowledge</strong> · rules, notices, audit pack (scales, doesn't learn)</td><td style="color:#39d2c0"><strong style="color:#39d2c0">Active</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="three-col" style="margin-top:16px;">
+      <div class="info-card"><div class="card-label">AI does it · 3</div><div class="risk-body">Read resumes with citations · score each requirement · answer the candidate fit check</div></div>
+      <div class="info-card amber"><div class="card-label">A person approves · 4</div><div class="risk-body">Shortlist or interview · rejection feedback · rubric changes · shipping a new model</div></div>
+      <div class="info-card red"><div class="card-label">Never automatic · 1</div><div class="risk-body">Rejecting a candidate, or using protected data in any score</div></div>
+    </div>
+    <div class="body" style="margin-top:14px;font-size:15px;color:#cbd5e1">Governance policy: EU AI Act framing high risk · 10 measurable escalation triggers · audits real-time to quarterly, each with a named owner · compliance audit pack sold as a paid add-on (governance as go-to-market).</div>
+  </div>
+</section>
+
+<!-- 7. Risks & Oversight -->
+<section data-title="Risks">
+  <div class="inner">
+    <div class="section-label">Risks &amp; Oversight</div>
+    <h2>What could break this, and what stops it</h2>
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-label">Trust / Failure</div>
+        <div class="risk-body">A misread resume could cause a wrongful rejection. <strong>Mitigation:</strong> no auto-rejection, cited sentence on every score, code verification of quotes, 10/10 release-blocking test cases, and auto-rollback if fabricated evidence passes 1%.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-label">Scale / Compliance</div>
+        <div class="risk-body">At 10x usage, human review could bottleneck or rubber-stamp decisions. <strong>Mitigation:</strong> EEO data isolated from scoring, flags on rushed or copy-pasted reviews, pooled bias checks on final decisions, and pre-launch counsel review.</div>
+      </div>
+      <div class="risk-card">
+        <div class="risk-label">Competitive</div>
+        <div class="risk-body">Incumbents bundle free "good enough" screening. <strong>Mitigation:</strong> integrate with Indeed, LinkedIn, and Homebase for reach, win on proof and compliance, and stop self-serve SMB expansion if &lt;3 of 10 design partners pay by day 90.</div>
+      </div>
+    </div>
+    <div class="body" style="margin-top:20px; font-size:15.5px; color:#cbd5e1;">
+      <strong>Distribution and seasonality:</strong> small businesses hire in bursts, so we track repeat hiring-cycle retention (target ≥70%), offer a pause plan, and must prove one repeatable acquisition channel with measured cost and time to activation.<br><strong>Current Owner Workarounds:</strong> 6 ad-hoc tools flagged (~$67/mo adjacent spend). Riskiest is a Zapier recipe that auto-rejects applicants; Pariter partners on import, never on auto-reject.
+    </div>
+  </div>
+</section>
+
+<!-- 8. Roadmap -->
+<section data-title="Roadmap">
+  <div class="inner">
+    <div class="section-label">Roadmap</div>
+    <h2>Three horizons, each with a clear stop rule</h2>
+    <div class="roadmap-grid">
+      <div class="horizon-card">
+        <div class="horizon-label">Horizon 1 · Ship</div>
+        <div class="horizon-title">0 to 4 weeks</div>
+        <ul class="horizon-list">
+          <li><strong>Cited shortlist &amp; knockout review</strong> live with 10 design partners<span class="gate-note">Goal: 8/10 shortlist &lt;30 min</span></li>
+          <li><strong>Owner correction capture</strong> for verified resume-reading errors<span class="gate-note">Goal: &ge;25 verified/week</span></li>
+          <li><strong>Simple applicant import</strong> (Indeed, Gmail) replacing Zapier auto-reject<span class="gate-note">Goal: &ge;70% imported; deeper integrations in H2</span></li>
+          <li><strong>Cost and productivity instrumentation</strong><span class="gate-note">Measure cost per applicant and all reviewer time</span></li>
+        </ul>
+      </div>
+      <div class="horizon-card">
+        <div class="horizon-label">Horizon 2 · Validate</div>
+        <div class="horizon-title">1 to 3 months</div>
+        <ul class="horizon-list">
+          <li><strong>Paid conversion + audit pack add-on</strong><span class="gate-note">Stop if: &lt;3 of 10 paying at day 90</span></li>
+          <li><strong>Weekly retraining from verified corrections</strong><span class="gate-note">Stop if: &lt;15% drop in corrections by wk 10</span></li>
+          <li><strong>Candidate fit check rollout</strong><span class="gate-note">Stop if: &lt;50% engagement by wk 8</span></li>
+        </ul>
+      </div>
+      <div class="horizon-card">
+        <div class="horizon-label">Horizon 3 · Explore</div>
+        <div class="horizon-title">3 to 6 months</div>
+        <ul class="horizon-list">
+          <li><strong>Opt-in pooled benchmarks:</strong> cross-employer bias audits<span class="gate-note">Goal: &ge;60% customer opt-in</span></li>
+          <li><strong>Latin America exploration (Mexico):</strong> only after US evidence, with local legal and data review<span class="gate-note">3 pilot businesses</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="inline-tag" style="background:rgba(57,210,192,0.08);border-color:rgba(57,210,192,0.3)"><span class="it-label" style="color:#5fe6d4">North Star metric</span> Owner corrections per 100 candidates, falling every release with no accuracy drop in either language · alongside ≥40% net screening effort saved and ≥3 of 10 design partners paying by day 90</div>
+  </div>
+</section>
+
+<!-- 9. The Ask -->
+<section class="centered" data-title="The Ask">
+  <div class="inner">
+    <div class="section-label">The Ask</div>
+    <h2>Staged funding with a 90-day gate</h2>
+    <div class="ask-stats">
+      <div class="ask-tile">
+        <div class="ask-tile-label">Funding</div>
+        <div class="ask-tile-value">$750K</div>
+        <div class="ask-tile-sub">12-month planning envelope; Q1 cash approved separately</div>
+      </div>
+      <div class="ask-tile">
+        <div class="ask-tile-label">Headcount</div>
+        <div class="ask-tile-value">2 FTE + 1 QA</div>
+        <div class="ask-tile-sub">Plus external employment counsel &amp; independent bias audit</div>
+      </div>
+      <div class="ask-tile">
+        <div class="ask-tile-label">Time Horizon</div>
+        <div class="ask-tile-value">12 Months</div>
+        <div class="ask-tile-sub">Hard go/no-go check-in at Month 3</div>
+      </div>
+    </div>
+    <div class="budget-strip">
+      <div class="budget-item"><div class="b-val">$400K</div><div class="b-lbl">Engineering (2 FTE)</div></div>
+      <div class="budget-item"><div class="b-val">$150K</div><div class="b-lbl">Quality &amp; compliance</div></div>
+      <div class="budget-item"><div class="b-val">$100K</div><div class="b-lbl">Go-to-market (10 → 100)</div></div>
+      <div class="budget-item"><div class="b-val">$100K</div><div class="b-lbl">Inference, evals, hosting</div></div>
+    </div>
+    <table class="deck-table" style="max-width:920px;margin:16px auto 0;text-align:left">
+      <thead><tr><th>Day-90 result</th><th>Decision</th></tr></thead>
+      <tbody>
+        <tr><td><strong>≥5 paid pilots</strong>, ≥40% effort saved, release gates pass</td><td>Expand one focused segment</td></tr>
+        <tr><td><strong>3–4 paid pilots</strong>, quality gates pass</td><td>Limited experiments with deadlines</td></tr>
+        <tr><td><strong>&lt;3 paid pilots</strong></td><td>Stop self-serve expansion; test channel, ICP or pricing</td></tr>
+        <tr><td><strong>Safety, fairness, data or citation control fails</strong></td><td>Suspend and fix before resuming</td></tr>
+      </tbody>
+    </table>
+    <div class="ask-supporting">
+      <strong>Month 3 Go/No-Go Gate:</strong> Spend past Month 3 continues only if at least <strong>3 of 10 design partners are paying</strong>, <strong>owner overrides are at or below 30%</strong>, and <strong>corrections per 100 candidates are falling</strong>. Break-even sits at roughly <strong>880 Starter-equivalent customers</strong> (~$0.94M ARR), if the $750K is fixed operating cost.<br><strong>Illustrative terms:</strong> $3–5M pre-money range; working case $4.25M pre / $5M post, about 15% for $750K. Low confidence: a negotiation scenario, not a valuation.
+    </div>
+  </div>
+</section>
+
+<!-- 10. Q&A -->
+<section class="centered" data-title="Q&amp;A">
+  <div class="inner qa-inner">
+    <h1>Q&amp;A</h1>
+    <p class="subtitle">Discussion</p>
+    <p class="qa-takeaway">
+      Where we started: a bilingual ATS for US SMBs. Where we are now: <strong>explainable, compliant AI screening</strong> where languages are localization, not the differentiator. Our advantage is the decision record plus verified owner corrections.<br><br>Independent AI Bet Evaluator: strategy <strong>3.0/5</strong>, commercial readiness <strong>2/5</strong>, verdict <strong>Conditional GO</strong> to a 90-day validation. Next: one ICP with paid commitments, measured productivity, and one acquisition channel.
+    </p>
+  </div>
+</section>
+
+<div class="help-hint">↑ ↓ navigate · Home / End to jump</div>
+
+<script>
+const sections = Array.from(document.querySelectorAll('section'));
+const navDotsContainer = document.getElementById('navDots');
+const progressBar = document.getElementById('progressBar');
+let currentIdx = 0;
+
+sections.forEach((sec, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'nav-dot';
+  dot.setAttribute('aria-label', sec.dataset.title || 'Slide ' + (i + 1));
+  const tip = document.createElement('span');
+  tip.className = 'tooltip';
+  tip.textContent = sec.dataset.title || ('Slide ' + (i + 1));
+  dot.appendChild(tip);
+  dot.addEventListener('click', () => sections[i].scrollIntoView({ behavior: 'smooth' }));
+  navDotsContainer.appendChild(dot);
+});
+
+const navDots = Array.from(document.querySelectorAll('.nav-dot'));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      const idx = sections.indexOf(e.target);
+      if (idx >= 0) {
+        currentIdx = idx;
+        navDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        progressBar.style.width = ((idx + 1) / sections.length * 100) + '%';
+      }
+    }
+  });
+}, { threshold: 0.45 });
+sections.forEach(s => io.observe(s));
+
+document.addEventListener('keydown', (e) => {
+  const key = e.key;
+  if (key === 'ArrowDown' || key === 'PageDown' || key === ' ') {
+    e.preventDefault();
+    const next = Math.min(currentIdx + 1, sections.length - 1);
+    sections[next].scrollIntoView({ behavior: 'smooth' });
+  } else if (key === 'ArrowUp' || key === 'PageUp') {
+    e.preventDefault();
+    const prev = Math.max(currentIdx - 1, 0);
+    sections[prev].scrollIntoView({ behavior: 'smooth' });
+  } else if (key === 'Home') {
+    e.preventDefault();
+    sections[0].scrollIntoView({ behavior: 'smooth' });
+  } else if (key === 'End') {
+    e.preventDefault();
+    sections[sections.length - 1].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+if (sections[0]) sections[0].classList.add('visible');
+</script>
+
+</body>
+</html>

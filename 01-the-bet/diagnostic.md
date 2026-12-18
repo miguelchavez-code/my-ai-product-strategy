@@ -31,7 +31,7 @@
 ### Platform Exposure — 2/5
 *Encroachment risk × pivot speed. If Apple/Google/OpenAI ships your hero feature native — then what?*
 
-**Score rationale:** The encroachment comes from hiring platforms, not from Apple or OpenAI. AI screening is already being bundled where SMBs post and manage jobs: Indeed Smart Screening, Homebase's Hiring Assistant, and Workstream's Spanish-language voice screening for hourly roles. "Explainable AI with human review" is also marketed by Greenhouse, Ashby and Workday. Pivot speed is in Pariter's favor on one thing: a small team can ship evidence-cited multilingual scoring plus compliance for US AI-in-hiring rules (NYC Local Law 144, Illinois HB 3773, California's FEHA rules on automated decision systems, Colorado SB 26-189 from January 2027) faster than a job board or a scheduling app will.
+**Score rationale:** The encroachment comes from hiring platforms, not from Apple or OpenAI. AI screening is already being bundled where SMBs post and manage jobs: Indeed Smart Screening, Homebase's Hiring Assistant, and Workstream's Spanish-language voice screening for hourly roles. "Explainable AI with human review" is also marketed by Greenhouse, Ashby and Workday. Pivot speed is in Pariter's favor on one thing: a small team can ship evidence-cited multilingual scoring plus compliance for US AI-in-hiring rules (NYC Local Law 144, Illinois HB 3773, California's FEHA rules on automated decision systems, Colorado SB26-189 from January 2027) faster than a job board or a scheduling app will.
 
 **Named attacker (from partner challenge):** Workstream (hourly hiring platform with AI voice screening in English and Spanish): https://www.workstream.us/
 
@@ -40,6 +40,8 @@
 ## Top Vulnerability
 <!-- One line: what's the single biggest strategic risk? -->
 US SMBs buy on price and convenience, so the free or cheap AI screening bundled into Indeed or their scheduling and payroll app may be "good enough", even if it is less explainable and less compliant than Pariter.
+
+**Update after the independent AI Bet Evaluator review (Dec 17, 2026):** Indeed Smart Screening already scores applicants against employer criteria with supporting summaries and human review, and doesn't auto-reject. So "black box vs explainable" and human decision authority alone are not unique. Pariter has to win on demonstrated productivity, exact sentence-level evidence, validated English and Spanish accuracy, candidate corrections and a reliable employer decision record, and prove it with side-by-side tests.
 
 ## Confidence Level
 <!-- H / M / L — how confident are you in this bet after the diagnostic? -->

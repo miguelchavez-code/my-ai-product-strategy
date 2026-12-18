@@ -59,6 +59,12 @@ Token assumptions per request: Simple 2,500 in / 500 out; Medium 1,500 new + 2,0
 | Heaviest segment doubles | 1,000 requests/month: AI COGS ≈ $11.30; total COGS ≈ $23.30; margin ≈ 74% before overage | The scored-applicant allowance and per-100 overage fee recover the cost; heavy accounts are nudged to Growth |
 | Model provider raises prices 50% | AI COGS ≈ $8.45; total COGS ≈ $20.40; margin ≈ 77% | Kill Switch plan: route to the second provider behind the same interface once it passes the golden-dataset and bias checks; move volume to cheaper tiers meanwhile |
 
+**Evaluator checks (Dec 17, 2026):**
+- **Break-even:** ≈880 Starter-equivalent customers only if the $750K is fixed operating cost; part of the $100K inference and hosting line may overlap with per-customer COGS, so classify fixed vs variable before using it. 100 customers at year end is about 11% of break-even.
+- **Growth tier risk:** at $0.011 per request, Growth ($199, ~1,000 applicants) falls to ~59% gross margin at 5 requests per applicant and ~32% at 10. Measure cost per applicant in the pilot, consider a lower included allowance, and price overage from measured marginal cost.
+- **Free tier:** test a capped free trial against the recurring 50-applicant free tier.
+- **Ratio wording:** $89 ÷ $5.63 ≈ 16x is revenue over inference cost, not investment ROI.
+
 ## Board One-Pager
 <!-- Before/After: Old SaaS revenue vs. AI usage revenue for your product -->
 
