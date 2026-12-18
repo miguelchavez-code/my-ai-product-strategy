@@ -3,7 +3,7 @@
 ## Product
 <!-- Name the product you're diagnosing. Real product at your company — not a hypothetical. -->
 
-**Product:** Pariter (Latin: "on equal terms"), a bilingual (English and Spanish) hiring platform and ATS for US small and medium businesses (about 10 to 250 employees) that hire Spanish-speaking and bilingual talent. It replaces black-box resume screening with weighted rubrics that cite the exact supporting sentence from the CV, sends every knockout to a human review queue instead of auto-rejecting, and keeps voluntary EEO data isolated from scoring. US first; Latin American markets come later.
+**Product:** Pariter (Latin: "on equal terms"), an explainable, compliant hiring platform and ATS for US small and medium businesses (about 10 to 250 employees), multilingual from the start (English and Spanish first). It replaces black-box resume screening with weighted rubrics that cite the exact supporting sentence from the CV, sends every knockout to a human review queue instead of auto-rejecting, and keeps voluntary EEO data isolated from scoring. US first; Latin American markets come later.
 **Your Role:** Founder and product lead
 
 ---
@@ -22,7 +22,7 @@
 ### Data Advantage — 2/5
 *Proprietary signal that compounds with usage. What do you see that OpenAI doesn't?*
 
-**Score rationale:** What Pariter can see that OpenAI doesn't: recruiter decisions on borderline candidates (every knockout override and its written reason), hiring-manager scorecards tied back to rubric criteria, and bilingual evidence such as Spanish-language CVs, Spanish negations ("no tengo experiencia en…") and language-level claims checked against the CV. That only compounds if pooled across customers with consent and anonymization, because each SMB produces little data on its own. Today the dataset is zero, while job boards see millions of applications and their outcomes.
+**Score rationale:** What Pariter can see that OpenAI doesn't: recruiter decisions on borderline candidates (every knockout override and its written reason), hiring-manager scorecards tied back to rubric criteria, and multilingual evidence, starting with Spanish-language CVs, Spanish negations ("no tengo experiencia en…") and language-level claims checked against the CV. That only compounds if pooled across customers with consent and anonymization, because each SMB produces little data on its own. Today the dataset is zero, while job boards see millions of applications and their outcomes.
 
 **Named attacker (from partner challenge):** Indeed Smart Screening (scores and summarizes applicants against the employer's criteria, inside the job board where most US SMBs already post): https://www.indeed.com/employers/smart-screening
 
@@ -31,7 +31,7 @@
 ### Platform Exposure — 2/5
 *Encroachment risk × pivot speed. If Apple/Google/OpenAI ships your hero feature native — then what?*
 
-**Score rationale:** The encroachment comes from hiring platforms, not from Apple or OpenAI. AI screening is already being bundled where SMBs post and manage jobs: Indeed Smart Screening, Homebase's Hiring Assistant, and Workstream's Spanish-language voice screening for hourly roles. "Explainable AI with human review" is also marketed by Greenhouse, Ashby and Workday. Pivot speed is in Pariter's favor on one thing: a small team can ship evidence-cited bilingual scoring plus compliance for US AI-in-hiring rules (NYC Local Law 144, Illinois HB 3773, California's FEHA rules on automated decision systems, Colorado SB 26-189 from January 2027) faster than a job board or a scheduling app will.
+**Score rationale:** The encroachment comes from hiring platforms, not from Apple or OpenAI. AI screening is already being bundled where SMBs post and manage jobs: Indeed Smart Screening, Homebase's Hiring Assistant, and Workstream's Spanish-language voice screening for hourly roles. "Explainable AI with human review" is also marketed by Greenhouse, Ashby and Workday. Pivot speed is in Pariter's favor on one thing: a small team can ship evidence-cited multilingual scoring plus compliance for US AI-in-hiring rules (NYC Local Law 144, Illinois HB 3773, California's FEHA rules on automated decision systems, Colorado SB 26-189 from January 2027) faster than a job board or a scheduling app will.
 
 **Named attacker (from partner challenge):** Workstream (hourly hiring platform with AI voice screening in English and Spanish): https://www.workstream.us/
 
@@ -43,4 +43,4 @@ US SMBs buy on price and convenience, so the free or cheap AI screening bundled 
 
 ## Confidence Level
 <!-- H / M / L — how confident are you in this bet after the diagnostic? -->
-**L** for a broad "fair ATS" bet; **M** if narrowed to US SMBs filling bilingual, resume-based roles (customer support, healthcare front office, insurance and property management offices, field-service coordinators) with a clear "compliance in the box" offer: AI-use notices, audit trail, record retention and a vendor-level bias audit, with no legal team needed.
+**L** for a broad "fair ATS" bet; **M** if narrowed to US SMBs filling resume-based roles (customer support, healthcare front office, insurance and property management offices, field-service coordinators) with a clear "compliance in the box" offer: AI-use notices, audit trail, record retention and a vendor-level bias audit, with no legal team needed.

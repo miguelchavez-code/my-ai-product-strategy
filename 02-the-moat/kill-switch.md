@@ -11,7 +11,7 @@
 | **Provider** | Single provider: Anthropic (Claude) does rubric scoring, evidence citation, the candidate fit check and feedback drafts. No second provider has been tested. | H | Pick a second provider (another frontier model or an open-weight model) and confirm it meets Anthropic-equivalent terms for a high-risk hiring use: human oversight, AI disclosure, no training on customer data. |
 | **Abstraction** | Thin wrapper: prompts and output formats are written for Claude and called close to the product code. The rubric logic, cited-evidence format and audit history are already Pariter's own and provider-independent. | M | Move every model call behind one internal interface (no provider SDK in product code) and record the model and prompt version on every score in the audit history. |
 | **Routing** | None: every task (resume extraction, scoring, fit check, feedback drafts) goes to the same model. | M | Split tasks by difficulty: cheap model tier for extraction (negations, language levels, licenses, time in role); frontier model only for evidence reasoning and feedback drafts. |
-| **Eval** | None yet: no golden dataset, so a new model can't be proven safe for hiring before it ships. This is the real blocker to switching in 48 hours. | H | Start golden dataset v1: 200 English and Spanish resumes with the correct citations, negations and language levels, plus an automated accuracy check (citations 95% or better) and the four-fifths bias check as release gates. |
+| **Eval** | None yet: no golden dataset, so a new model can't be proven safe for hiring before it ships. This is the real blocker to switching in 48 hours. | H | Golden dataset v1: 36 English and Spanish cases (10 release-blocking, see `04-the-contract/golden-dataset.md`), growing to 200+ resumes with the correct citations, negations and language levels, plus an automated accuracy check (citations 95% or better) and the four-fifths bias check as release gates. |
 
 ## Portability Score
 <!-- Ready / Partial / Locked -->
@@ -39,5 +39,5 @@ A model provider can ship "AI resume screening"; it is unlikely to become a smal
 
 ## Three Actions
 - **This week:** put every model call behind one internal interface (no provider SDK in product code); record model and prompt version on every score.
-- **This month:** build golden dataset v1 (200 English and Spanish resumes) with automated accuracy and bias checks, and run it against a second provider.
+- **This month:** grow golden dataset v1 (36 cases today) toward 200+ English and Spanish resumes with automated accuracy and bias checks, and run it against a second provider.
 - **This quarter:** multi-provider routing, Pariter-owned extraction models trained on verified corrections, and a full failover drill to the second provider in under 48 hours.

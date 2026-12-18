@@ -10,10 +10,10 @@
 |-----------|--------|--------|-------------|
 | **The Bet** | M1 | [x] | `01-the-bet/` |
 | **The Moat** | M2 | [x] | `02-the-moat/` |
-| **The Margin** | M3 | [ ] | `03-the-margin/` |
-| **The Contract** | M4 | [ ] | `04-the-contract/` |
-| **The Guardrails** | M5 | [ ] | `05-the-guardrails/` |
-| **The Pitch** | M6 | [ ] | `06-the-pitch/` |
+| **The Margin** | M3 | [x] | `03-the-margin/` |
+| **The Contract** | M4 | [x] | `04-the-contract/` |
+| **The Guardrails** | M5 | [x] | `05-the-guardrails/` |
+| **The Pitch** | M6 | [x] | `06-the-pitch/` |
 
 ---
 
@@ -21,13 +21,13 @@
 
 **What we're building, for whom, why now.**
 
-- **Product:** Pariter, a bilingual (English/Spanish) hiring platform and ATS for US small businesses hiring Spanish-speaking and bilingual talent. Evidence-cited rubric scoring, no auto-rejection, compliance in the box. US first; Latin America later.
+- **Product:** Pariter, an explainable, compliant hiring platform and ATS for US small businesses (about 10 to 250 employees), multilingual from the start (English and Spanish first). Evidence-cited rubric scoring, no auto-rejection, compliance in the box. US first; Latin America later.
 - **AI Value Archetype:** Copilot (with an Oracle layer for data-integrity and adverse-impact signals)
 - **Vulnerability Scores:** Moat 2/5 · Data 2/5 · Platform 2/5 (6/15, Critical)
 - **Top Risk:** Free or cheap AI screening bundled into Indeed or SMB scheduling and payroll apps (Homebase) may be "good enough" for price-sensitive small businesses.
-- **Confidence:** L for a broad "fair ATS" bet; M if narrowed to US SMBs filling bilingual, resume-based roles with a compliance-in-the-box offer
+- **Confidence:** L for a broad "fair ATS" bet; M if narrowed to US SMBs filling resume-based roles with a compliance-in-the-box offer
 - **Prototype:** [Pariter Knockout Review](https://claude.ai/artifact/4in9GaWifkRMzgaBqPhNky)
-- **Kill Criteria:** Evidence citations under 95% correct (or Spanish negations misread over 2%) on 200 bilingual resumes; over 30% of rubric outcomes overridden by pilot customers; no scored shortlist within 30 minutes of sign-up; unexplained adverse impact below the four-fifths ratio; fewer than 3 of 10 design partners paying within 90 days.
+- **Kill Criteria:** Evidence citations under 95% correct (or Spanish negations misread over 2%) on 200 English and Spanish resumes; over 30% of rubric outcomes overridden by pilot customers; no scored shortlist within 30 minutes of sign-up; unexplained adverse impact below the four-fifths ratio; fewer than 3 of 10 design partners paying within 90 days.
 
 → Details: [`01-the-bet/`](01-the-bet/)
 
@@ -51,11 +51,11 @@
 
 **Will this make money or bleed it?**
 
-- **Gross Margin (current):**
-- **Gross Margin (AI-adjusted):**
-- **Pricing Model:**
-- **Cascading Strategy:**
-- **Break-even at:**
+- **Gross Margin (current):** ~87% for a traditional small-business ATS at $89/month (about $12 of hosting, support and payment costs, no AI)
+- **Gross Margin (AI-adjusted):** ~80% at $89/month Starter (≈$17.60 total cost per customer, of which ≈$5.63 is inference); stress tests: inference 3x → ~68%, heaviest users double → ~74%, provider +50% → ~77%
+- **Pricing Model:** Hybrid. Flat monthly plans per active job (Free · Starter ~$89 · Growth ~$199) with an allowance of AI-scored applicants and overage beyond it; pause plan; compliance audit pack as an add-on (Killer, ~25% usage). No per-seat or per-hire fees.
+- **Cascading Strategy:** Haiku 5.5 extracts (65% of requests), Sonnet 5.5 scores with citations (30%), Opus 5.5 only for hard cases and disputes (5%): ≈$0.011 per request vs ≈$0.02 all-Sonnet. Score math, routing and bias checks run in plain code.
+- **Break-even at:** Unit level from the first paying customer (≈$71 gross profit per Starter customer per month; inference ROI ≈16x). Company level ≈880 Starter-equivalent customers (≈$0.94M ARR) on the $750K/year plan in `06-the-pitch/`.
 
 → Details: [`03-the-margin/`](03-the-margin/)
 
@@ -65,11 +65,11 @@
 
 **Why users will trust a probabilistic system.**
 
-- **Reliability Target:**
-- **Golden Dataset:** __ rows, __ adversarial
-- **Confidence UX:** [approach]
-- **HITL Architecture:**
-- **Failure Mode Coverage:**
+- **Reliability Target:** 95% of rubric criteria read correctly (alert <92%, or <92% in either language), <0.5% fabricated evidence (auto-rollback >1%), p95 <3s fit check / <60s full scoring, drift <0.5% per 4 weeks plus a monthly four-fifths bias check.
+- **Golden Dataset:** 36 rows, 9 adversarial (ordered P0–P3; the 10 P0 cases block release)
+- **Confidence UX:** Tiered confidence per rubric criterion, with the cited resume sentence on every score. >90%: shown with evidence; 50–90%: "Needs your check"; <50%: not scored, sent to human review. The AI never rejects a candidate.
+- **HITL Architecture:** Every knockout, low-confidence criterion, form/resume conflict, candidate dispute and rejection message goes to a human. The owner reviews with a written reason; Pariter's quality team handles disputes. Only verified reading errors feed the gold set and retraining, never hire/reject decisions.
+- **Failure Mode Coverage:** Negation and date-math misreads, fabricated evidence, form/resume conflicts, prompt injection, protected-attribute and proxy bias, employer and candidate misuse (P0–P1 golden rows). Simulated senior HR red-team: rubric legality, accommodation path, rubber-stamped review, small-sample bias stats, human-edit bias, re-applicants.
 
 → Details: [`04-the-contract/`](04-the-contract/)
 
@@ -79,11 +79,11 @@
 
 **What breaks when this scales — and what compounds.**
 
-- **Compounding System:** [describe feedback loops]
-- **Governance Posture:** [approach]
-- **Shadow AI Status:** __ tools found, __ triaged
-- **Agent Boundaries:**
-- **Regulatory Exposure:**
+- **Compounding System:** 4 loops mapped, 3 that compound. Recursive Learning (verified reading corrections → golden set → weekly retraining) is **broken** today and is the fix plan; Cross-Domain Transfer and Network Intelligence are **missing**; Compliance Knowledge is **active** but only scales. Freeze test: "Maybe", so fixing the correction loop comes first.
+- **Governance Posture:** One-page policy for all AI features (EU AI Act framing: high risk). 3 decisions auto, 4 need human approval, 1 never auto (rejecting a candidate or using protected data). 10 measurable escalation triggers; audits from real-time to quarterly, each with a named owner. Target: Level 3, governance as GTM (the compliance audit pack is a paid add-on).
+- **Shadow AI Status:** 6 user-side workarounds found, 6 triaged (3 build · 2 partner · 1 ignore); ≈$67/month adjacent spend per owner; dominant signal: capability gap. Pre-launch hypotheses, to validate with pilots.
+- **Agent Boundaries:** Four agents (extraction, scoring, escalation reviewer, candidate fit check). All draft or read only: none can reject a candidate, send a message, change a rubric or see EEO data. Allow-listed tools, session-only memory, no shared memory across employers, and a stop-the-chain rule when a citation check fails.
+- **Regulatory Exposure:** EEOC rules (Title VII, ADA, ADEA), NYC Local Law 144, Illinois HB 3773, California FEHA automated-decision rules, Colorado AI Act (2027), fair-chance and state privacy laws, Anthropic Usage Policy (hiring = high-risk use). EU AI Act not applicable while US-only; high-risk if expanded to the EU.
 
 → Details: [`05-the-guardrails/`](05-the-guardrails/)
 
@@ -93,10 +93,10 @@
 
 **How you get this funded, shipped, and adopted.**
 
-- **Horizon 1 (Now):**
-- **Horizon 2 (Next):**
-- **Horizon 3 (Bet):**
-- **Board Narrative:** [1-sentence thesis]
-- **Key Metric:**
+- **Horizon 1 (Now, 0–4 weeks):** Evidence-cited shortlist and knockout review queue live with 10 design partners; correction capture turned on (fixes the broken learning loop); Indeed and Gmail applicant import.
+- **Horizon 2 (Next, 1–3 months):** Paid conversion with the compliance audit pack add-on (kill: fewer than 3 of 10 paying at day 90); weekly retraining from verified corrections (kill: corrections per 100 candidates down less than 15% at week 10); job-post drafting with a protected-proxy wording check.
+- **Horizon 3 (Bet, 3–6 months):** Opt-in network loop (pooled bias audit and requirement benchmarks); Spanish-first Latin America pilot in Mexico.
+- **Board Narrative:** Small businesses are about to be held accountable for the AI they use to hire, and the free screening bundled into job boards can't show its work; Pariter is the hiring copilot that cites the evidence for every score, never auto-rejects, ships compliance in the box, and gets better every time an owner corrects it.
+- **Key Metric:** Owner corrections per 100 candidates, falling release over release with no accuracy drop in either language (proof the system compounds), alongside ≥3 of 10 design partners paying by day 90. **Ask:** $750K for 12 months, hard review at month 3.
 
 → Details: [`06-the-pitch/`](06-the-pitch/)
