@@ -1,6 +1,6 @@
-# My AI Product Strategy
+# Pariter (Latin: "on equal terms"), an explainable, compliant hiring platform and ATS for US small and medium businesses (about 10 to 250 employees), multilingual from the start (English and Spanish first). It replaces black-box resume screening with weighted rubrics that cite the exact supporting sentence from the CV, sends every knockout to a human review queue instead of auto-rejecting, and keeps voluntary EEO data isolated from scoring. US first; Latin American markets come later.
 
-> A living strategy built across 6 sessions. Each module adds one component. By Module 6, this repo IS your strategy — version-controlled, board-ready, portable.
+> For US small businesses hiring without a recruiter or legal team, a self-serve, multilingual ATS (English and Spanish first) that scores every candidate in their own language with cited evidence, never auto-rejects, and ships compliance in the box will beat the free AI screening …
 
 ---
 
@@ -21,13 +21,13 @@
 
 **What we're building, for whom, why now.**
 
-- **Product:** Pariter, an explainable, compliant hiring platform and ATS for US small businesses (about 10 to 250 employees), multilingual from the start (English and Spanish first). Evidence-cited rubric scoring, no auto-rejection, compliance in the box. US first; Latin America later.
-- **AI Value Archetype:** Copilot (with an Oracle layer for data-integrity and adverse-impact signals)
-- **Vulnerability Scores:** Moat 2/5 · Data 2/5 · Platform 2/5 (6/15, Critical)
-- **Top Risk:** Free or cheap AI screening bundled into Indeed or SMB scheduling and payroll apps (Homebase) may be "good enough" for price-sensitive small businesses.
-- **Confidence:** L for a broad "fair ATS" bet; M if narrowed to US SMBs filling resume-based roles with a compliance-in-the-box offer
-- **Prototype:** [Pariter Knockout Review](https://claude.ai/artifact/4in9GaWifkRMzgaBqPhNky)
-- **Kill Criteria:** Evidence citations under 95% correct (or Spanish negations misread over 2%) on 200 English and Spanish resumes; over 30% of rubric outcomes overridden by pilot customers; no scored shortlist within 30 minutes of sign-up; unexplained adverse impact below the four-fifths ratio; fewer than 3 of 10 design partners paying within 90 days.
+- **Product:** Pariter (Latin: "on equal terms"), an explainable, compliant hiring platform and ATS for US small and medium businesses (about 10 to 250 employees), multilingual from the start (English and Spanish first). It replaces black-box resume screening with weighted rubrics that cite the exact supporting sentence from the CV, sends every knockout to a human review queue instead of auto-rejecting, and keeps voluntary EEO data isolated from scoring. US first; Latin American markets come later.
+- **AI Value Archetype:** Copilot (dominant: AI evaluates, a person decides every rejection and advance), with an Oracle layer (data-integrity signals, salary-band flags, aggregate adverse-impact report).
+- **Vulnerability Scores:** _(add: Moat _/5 · Data _/5 · Platform _/5)_
+- **Top Risk:** US SMBs buy on price and convenience, so the free or cheap AI screening bundled into Indeed or their scheduling and payroll app may be "good enough", even if it is less explainable and less compliant than Pariter.
+- **Confidence:** L
+- **Prototype:** https://claude.ai/artifact/4in9GaWifkRMzgaBqPhNky
+- **Kill Criteria:** - On a golden set of 200 English and Spanish resumes (v1 starts at 36 cases), evidence citations are correct less than 95% of the time, or Spanish negations are misread more than 2% of the time.…
 
 → Details: [`01-the-bet/`](01-the-bet/)
 
@@ -37,11 +37,11 @@
 
 **Why this won't get copied in 6 months.**
 
-- **Data Flywheel Score:** 7/20 today (Correction 2 · Preference 2 · Domain Context 2 · Network 1), about 14/20 at target
-- **Weakest Loop:** Network (1/5). Fix: opt-in pooling with the first 10 pilot companies (pooled bias audit, pay and channel benchmarks), plus no-ghosting candidate feedback from day one to grow a consented, local qualified-candidate pool.
-- **Competitive Position:** Axes: *reach into small businesses* (low to high) × *decision transparency and compliance* (black-box to cited evidence, human review and audit trail). LinkedIn and Indeed: high reach, low transparency for small employers. Homebase: high small-business reach through scheduling and payroll, low transparency. Workstream: deep in hourly hiring, medium transparency. Greenhouse and Ashby: high transparency, built for mid-size and larger recruiting teams. Pariter: highest transparency and compliance for small businesses, lowest reach today, so the strategy is to integrate with the reach players (pull applicants from Indeed and LinkedIn, send hires to Homebase) rather than fight them.
-- **Encroachment Defense:** Against the most dangerous attack (LinkedIn copying rubric screening and question banks and pitching its one-billion-member pool): Pariter's buyer has no recruiter or Recruiter seat; Pariter owns the employer's decision and compliance record (cited evidence, reasons for every knockout decision, state AI-use notices, bias audit, four years of records), which a rubric import can't move; its candidate pool is local, active and consented; it retrains immediately on verified resume-reading errors with 30-day check-ins instead of waiting 90 days; and it wins on price and effort (free tier, scored shortlist within 30 minutes).
-- **Vendor Portability:** Partial. The rubric logic, evidence citations, golden dataset, audit history and Pariter's own extraction models are vendor-independent; the large language model sits behind one interface and can be swapped only after passing the same golden-dataset and bias release gates.
+- **Data Flywheel Score:**
+- **Weakest Loop:** Network (1/5)
+- **Top Encroachment Threat:** Microsoft, through LinkedIn Hiring Assistant and LinkedIn job matching (secondary: OpenAI Jobs Platform, announced for mid-2026 to match candidates with employers).
+- **Encroachment Defense:** Launch opt-in pooling with the first 10 pilot companies, starting with what each small business values immediately (the pooled bias audit and pay benchmarks), and switch on no-ghosting feedback from d…
+- **Vendor Portability:** Ready
 
 → Details: [`02-the-moat/`](02-the-moat/)
 
@@ -51,11 +51,14 @@
 
 **Will this make money or bleed it?**
 
-- **Gross Margin (current):** ~87% for a traditional small-business ATS at $89/month (about $12 of hosting, support and payment costs, no AI)
-- **Gross Margin (AI-adjusted):** ~80% at $89/month Starter (≈$17.60 total cost per customer, of which ≈$5.63 is inference); stress tests: inference 3x → ~68%, heaviest users double → ~74%, provider +50% → ~77%
-- **Pricing Model:** Hybrid. Flat monthly plans per active job (Free · Starter ~$89 · Growth ~$199) with an allowance of AI-scored applicants and overage beyond it; pause plan; compliance audit pack as an add-on (Killer, ~25% usage). No per-seat or per-hire fees.
-- **Cascading Strategy:** Haiku 5.5 extracts (65% of requests), Sonnet 5.5 scores with citations (30%), Opus 5.5 only for hard cases and disputes (5%): ≈$0.011 per request vs ≈$0.02 all-Sonnet. Score math, routing and bias checks run in plain code.
-- **Break-even at:** Unit level from the first paying customer (≈$71 gross profit per Starter customer per month; inference ROI ≈16x). Company level ≈880 Starter-equivalent customers (≈$0.94M ARR) on the $750K/year plan in `06-the-pitch/`.
+- **Gross Margin (current):** 87%
+- **Gross Margin (AI-adjusted):** 80%
+- **Pricing Model:** hybrid (flat per active job + usage-based overage)
+- **Pricing Today → Tomorrow:** None yet (prototype, no customers). → Flat monthly plans priced by active job, with an allowance of AI-scored applicants and a small fee beyond it. Free: 1 active job, ~50 scored applicants/month, knockout review, candidate feedback, audit history. Starter ≈ $89/month (annual): 3 active jobs, ~300 scored applicants/month, fit check, state AI-use notices, scorecards. Growth ≈ $199/month (annual): 10 active jobs, ~1,000 scored applicants, interview plans, integrations (Indeed, LinkedIn, Homebase), bias-audit reports. Overage: a small fee per 100 extra scored applicants. Pause plan when not hiring. Compliance audit pack sold as an add-on (see Packaging Decision). No per-seat pricing and no per-hire fees.
+- **Total AI COGS / unit:** $5.63
+- **Cascading Strategy:** Triage: Claude Haiku 5.5, for extraction (titles, licenses, language levels, time in role, negations), the candidate fit check, evidence translation and status/notice messages.; frontier: Claude Sonnet 5.5 for rubric scoring with cited evidence, feedback drafts and interview plans; Claude Opus 5.5 only as the escalation tier for hard cases.; ratio 65% Haiku / 30% Sonnet / 5% Opus by request volume (blended ≈ $0.011 per request vs ≈ $0.02 with everything on Sonnet).
+- **Net Margin Shift:** About −7 points of gross margin (87% → 80%), still far above the ~52% AI-product average, because 65% of requests run on the small model and only 5% reach the frontier model.…
+- **Break-even at:**
 
 → Details: [`03-the-margin/`](03-the-margin/)
 
@@ -65,11 +68,11 @@
 
 **Why users will trust a probabilistic system.**
 
-- **Reliability Target:** 95% of rubric criteria read correctly (alert <92%, or <92% in either language), <0.5% fabricated evidence (auto-rollback >1%), p95 <3s fit check / <60s full scoring, drift <0.5% per 4 weeks plus a monthly four-fifths bias check.
-- **Golden Dataset:** 36 rows, 9 adversarial (ordered P0–P3; the 10 P0 cases block release)
-- **Confidence UX:** Tiered confidence per rubric criterion, with the cited resume sentence on every score. >90%: shown with evidence; 50–90%: "Needs your check"; <50%: not scored, sent to human review. The AI never rejects a candidate.
-- **HITL Architecture:** Every knockout, low-confidence criterion, form/resume conflict, candidate dispute and rejection message goes to a human. The owner reviews with a written reason; Pariter's quality team handles disputes. Only verified reading errors feed the gold set and retraining, never hire/reject decisions.
-- **Failure Mode Coverage:** Negation and date-math misreads, fabricated evidence, form/resume conflicts, prompt injection, protected-attribute and proxy bias, employer and candidate misuse (P0–P1 golden rows). Simulated senior HR red-team: rubric legality, accommodation path, rubber-stamped review, small-sample bias stats, human-edit bias, re-applicants.
+- **Reliability Target:** 95% of rubric criteria read correctly
+- **Golden Dataset:** __ rows, 9 adversarial
+- **Confidence UX:** Tiered confidence per rubric criterion: every score cites the resume sentence it came from, uncertain criteria are flagged for the owner to check, and knockouts or low-confidence results always go to the human review que…
+- **HITL Architecture:** **Trigger:** Every knockout "Not met" at any confidence · any criterion below 90% confidence · form and resume disagree · candidate disputes a reading · any bulk reject request · every candidate-facing rejection message before it is sent
+- **Failure Mode Coverage:** *What failure mode did your partner find that you missed?*
 
 → Details: [`04-the-contract/`](04-the-contract/)
 
@@ -77,13 +80,16 @@
 
 ## The Guardrails (M5)
 
-**What breaks when this scales — and what compounds.**
+**What breaks when this scales, and what compounds.**
 
-- **Compounding System:** 4 loops mapped, 3 that compound. Recursive Learning (verified reading corrections → golden set → weekly retraining) is **broken** today and is the fix plan; Cross-Domain Transfer and Network Intelligence are **missing**; Compliance Knowledge is **active** but only scales. Freeze test: "Maybe", so fixing the correction loop comes first.
-- **Governance Posture:** One-page policy for all AI features (EU AI Act framing: high risk). 3 decisions auto, 4 need human approval, 1 never auto (rejecting a candidate or using protected data). 10 measurable escalation triggers; audits from real-time to quarterly, each with a named owner. Target: Level 3, governance as GTM (the compliance audit pack is a paid add-on).
-- **Shadow AI Status:** 6 user-side workarounds found, 6 triaged (3 build · 2 partner · 1 ignore); ≈$67/month adjacent spend per owner; dominant signal: capability gap. Pre-launch hypotheses, to validate with pilots.
-- **Agent Boundaries:** Four agents (extraction, scoring, escalation reviewer, candidate fit check). All draft or read only: none can reject a candidate, send a message, change a rubric or see EEO data. Allow-listed tools, session-only memory, no shared memory across employers, and a stop-the-chain rule when a citation check fails.
-- **Regulatory Exposure:** EEOC rules (Title VII, ADA, ADEA), NYC Local Law 144, Illinois HB 3773, California FEHA automated-decision rules, Colorado AI Act (2027), fair-chance and state privacy laws, Anthropic Usage Policy (hiring = high-risk use). EU AI Act not applicable while US-only; high-risk if expanded to the EU.
+- **Compounding System:** | Loop | Input | Output | Compounds? | Status | |------|-------|--------|-----------|--------| | Recursive Learning | Owner corrections ("Wrong reading", "Missed evidence", "Wrong date math") and candidate disputes, veri…
+- **Governance Posture:** All AI features in Pariter for US employers: resume extraction, evidence-cited rubric scoring, knockout routing to human review, the candidate fit check, rejection-feedback drafts, interview plans and evidence translatio…
+- **Autonomy Boundaries:** Reading resumes and extracting facts with cited evidence, auto. Scoring rubric criteria with citations (shortlist ranking stays provisional until reviewed), auto. Answering a candidate fit check before they apply, auto.…
+- **Escalation Triggers:** (1) Any knockout "Not met", at any confidence. (2) Any rubric criterion scored below 90% confidence. (3) Application form and resume disagree on a knockout field.…
+- **Audit Cadence:** Real-time, Citation check on every score, hallucination and latency monitors (Datadog, PagerDuty) (Pariter on-call engineer).…
+- **Shadow AI Audit (user-side):** 6 workarounds found · 3 build · 2 partner · 1 ignore + monitor build candidates · adjacent spend about $67/month per owner in adjacent spend (approximate list prices for ChatGPT Plus, Zapier and a scheduling tool)
+- **Agent Boundaries:** - Extraction agent (Haiku), can read resumes and extract facts with citations; cannot score, see EEO data or contact candidates. Approval: release gates, PM.…
+- **Regulatory Exposure:** Title VII, ADA and ADEA (EEOC disparate-impact rules) · NYC Local Law 144 (automated employment decision tools: bias audit + notice) · Illinois HB 3773 (AI in employment, in force Jan 1, 2026) · California FEHA automated…
 
 → Details: [`05-the-guardrails/`](05-the-guardrails/)
 
@@ -93,10 +99,11 @@
 
 **How you get this funded, shipped, and adopted.**
 
-- **Horizon 1 (Now, 0–4 weeks):** Evidence-cited shortlist and knockout review queue live with 10 design partners; correction capture turned on (fixes the broken learning loop); Indeed and Gmail applicant import.
-- **Horizon 2 (Next, 1–3 months):** Paid conversion with the compliance audit pack add-on (kill: fewer than 3 of 10 paying at day 90); weekly retraining from verified corrections (kill: corrections per 100 candidates down less than 15% at week 10); job-post drafting with a protected-proxy wording check.
-- **Horizon 3 (Bet, 3–6 months):** Opt-in network loop (pooled bias audit and requirement benchmarks); Spanish-first Latin America pilot in Mexico.
-- **Board Narrative:** Small businesses are about to be held accountable for the AI they use to hire, and the free screening bundled into job boards can't show its work; Pariter is the hiring copilot that cites the evidence for every score, never auto-rejects, ships compliance in the box, and gets better every time an owner corrects it.
-- **Key Metric:** Owner corrections per 100 candidates, falling release over release with no accuracy drop in either language (proof the system compounds), alongside ≥3 of 10 design partners paying by day 90. **Ask:** $750K for 12 months, hard review at month 3.
+- **Horizon 1 (Now):** **Evidence-cited shortlist + knockout review queue live with 10 design partners** (Bet, Contract) · **Turn on correction capture**: four correction buttons, candidate "you misread my resume" link, weekly verification by the quality team (fixes the broken Recursive Learning loop) (Guardrails, Moat) · **Indeed and Gmail applicant import** (Shadow AI audit: partner, replaces the Zapier auto-reject recipe) (Moat)
+- **Horizon 2 (Next):** **Paid conversion: Starter plan + compliance audit pack add-on** (Margin) · **Weekly retraining from verified corrections** (Recursive Learning becomes active) (Moat, Contract) · **Rubric-to-job-post drafting with protected-proxy wording check** (Shadow AI audit: build; red-team finding #1) (Guardrails)
+- **Horizon 3 (Bet):** **Opt-in Network loop**: pooled bias audit and requirement benchmarks across customers (Network 1/5 → 3/5) (Moat) · **Latin America pilot**: Spanish-first localization for Mexico with local data-protection rules (Bet, Horizon 2 market)
+- **Board Narrative:** Small businesses are about to be held accountable for the AI they use to hire, and the free screening bundled into job boards can't show its work; Pariter is the hiring copilot that cites the evidence for every score, never auto-rejects, ships compliance in the box, and gets bett…
+- **Ask:** $750K for 12 months: $400K engineering (2 FTE), $150K quality and compliance (1 quality reviewer, employment counsel, independent bias audit), $100K go-to-market (10 design partners → first 100 paying customers), $100K inference, eval tooli…
+- **Key Strategic Change:**
 
 → Details: [`06-the-pitch/`](06-the-pitch/)
